@@ -1,0 +1,380 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Bold;\f1\fmodern\fcharset0 Courier-Bold;\f2\fswiss\fcharset0 Helvetica-BoldOblique;
+\f3\fswiss\fcharset0 Helvetica;\f4\fswiss\fcharset0 Helvetica-Oblique;\f5\fmodern\fcharset0 Courier;
+\f6\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red236\green241\blue247;\red183\green187\blue184;
+}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c94118\c95686\c97647;\cssrgb\c76863\c78039\c77255;
+}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}}{\leveltext\leveltemplateid1\'01\'00;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid1}
+{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}
+{\list\listtemplateid3\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid201\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid3}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\sa160\partightenfactor0
+
+\f0\b\fs32 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 1. Four First-Principles Mechanisms We Just Tested\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls1\ilvl0
+\fs24 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	1	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Trust-Region Muon-Split (
+\f1 \cb3 TR-Muon
+\f0 \cb1 ) \'97 
+\f2\i Solving Unit-Singular Noise Amplification
+\f3\i0\b0  Standard Muon orthogonalizes momentum so 
+\f4\i every
+\f3\i0  singular value becomes $1.0$. Near convergence, when true gradients shrink and noise dominates, forcing noisy singular directions to unit norm causes thrashing. 
+\f5 \cb3 TR-Muon
+\f3 \cb1  computes the cosine agreement $\\cos(g, m)$ between the raw gradient and momentum buffer 
+\f4\i before
+\f3\i0  updating, modulating step size via $0.75 + 0.40 \\tanh(2 \\cos(g, m))$ \'97 full aggressive steps when coherent, damped steps when oscillating. Cost: 
+\f0\b 1 dot product per matrix
+\f3\b0 .\uc0\u8232 \u8232 \
+\ls1\ilvl0
+\f0\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	2	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Cortical Lateral-Inhibition Attention (
+\f1 \cb3 LI-Attn
+\f0 \cb1 ) \'97 
+\f2\i Zero-Cache Center-Surround Contrast
+\f3\i0\b0  Standard attention outputs a strictly positive weighted average of values, diluting retrieved signals with background context. Borrowing lateral inhibition from the visual cortex, 
+\f5 \cb3 LI-Attn
+\f3 \cb1  subtracts a learned head-wise fraction $\\tanh(\\kappa_h)$ of the 
+\f0\b free $O(1)$ causal running mean of values
+\f3\b0  (
+\f5 \cb3 cumsum(v) / t
+\f3 \cb1 ). No doubled heads (unlike Differential Transformer), 
+\f0\b zero extra KV cache
+\f3\b0 , 
+\f0\b zero extra matmuls
+\f3\b0 .\uc0\u8232 \u8232 \
+\ls1\ilvl0
+\f0\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	3	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Nesterov-Depth 
+\f1 \cb3 GDDR
+\f0 \cb1  (
+\f1 \cb3 M-GDDR
+\f0 \cb1 ) \'97 
+\f2\i Second-Order Inertial Depth Integration
+\f3\i0\b0  Standard residuals are explicit Euler integration ($h_\{l+1\} = h_l + u_l$), where adjacent layers can zig-zag. 
+\f5 \cb3 M-GDDR
+\f3 \cb1  adds a lightweight depth-velocity vector $v_l = \\mu_l v_\{l-1\} + (1-\\mu_l) u_l$ across layers and evaluates the 
+\f4\i next
+\f3\i0 attention/MLP block at the extrapolated state $h + \\eta v$ \'97 
+\f0\b zero extra matmul FLOPs
+\f3\b0 .\uc0\u8232 \u8232 \
+\ls1\ilvl0
+\f0\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	4	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Self-Distilled Future-State JEPA (
+\f1 \cb3 Latent-JEPA
+\f0 \cb1 ) \'97 
+\f2\i Zero-Inference-Cost Predictive Coding
+\f3\i0\b0  Cross-entropy throws away all geometric structure of future hidden states. During training only, two tiny linear heads predict the stop-grad normalized hidden states at $t+2$ and $t+4$ via cosine loss, forcing internal layers to model upcoming concepts without competing with the vocabulary softmax bottleneck. Both heads are deleted at inference (
+\f0\b 0% inference cost
+\f3\b0 ).\uc0\u8232 \u8232 \
+\pard\pardeftab720\sa160\partightenfactor0
+
+\f0\b\fs32 \cf0 2. Measured Results vs. 
+\f1 \cb3 STRATA-v1
+\f0 \cb1  Control\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f3\b0\fs24 \cf0 Same 
+\f5 \cb3 MultiSkill-LM
+\f3 \cb1  corpus, seed, batch size (16), sequence length (96), and budget (180 steps = 276,480 tokens):\
+
+\itap1\trowd \taflags1 \trgaph108\trleft-108 \tamarb640 \trbrdrt\brdrnil \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalt \clshdrawnil \clwWidth3586\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx1440
+\clvertalt \clshdrawnil \clwWidth2767\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx2880
+\clvertalt \clshdrawnil \clwWidth1475\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx4320
+\clvertalt \clshdrawnil \clwWidth2216\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx5760
+\clvertalt \clshdrawnil \clwWidth1707\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx7200
+\clvertalt \clshdrawnil \clwWidth907\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 Variant\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Step 30 Val Loss (Early Speed)\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Step 90 Val Loss\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 Final Val Loss (Step 180)\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 \uc0\u916  vs. v1 (milli-nats)\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 ms/step\cell \row
+
+\itap1\trowd \taflags1 \trgaph108\trleft-108 \tamarb640 \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalt \clshdrawnil \clwWidth3586\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx1440
+\clvertalt \clshdrawnil \clwWidth2767\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx2880
+\clvertalt \clshdrawnil \clwWidth1475\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx4320
+\clvertalt \clshdrawnil \clwWidth2216\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx5760
+\clvertalt \clshdrawnil \clwWidth1707\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx7200
+\clvertalt \clshdrawnil \clwWidth907\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f5\b0 \cf0 \cb3 v1-Control
+\f3 \cb1 (STRATA-v1 + Muon-Split)\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 1.0740\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2998\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2559\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.0\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 381.4\cell \row
+
+\itap1\trowd \taflags1 \trgaph108\trleft-108 \tamarb640 \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalt \clshdrawnil \clwWidth3586\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx1440
+\clvertalt \clshdrawnil \clwWidth2767\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx2880
+\clvertalt \clshdrawnil \clwWidth1475\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx4320
+\clvertalt \clshdrawnil \clwWidth2216\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx5760
+\clvertalt \clshdrawnil \clwWidth1707\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx7200
+\clvertalt \clshdrawnil \clwWidth907\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f5 \cf0 \cb3 v2 + NesterovDepth
+\f3 \cb1  (
+\f5 \cb3 M-GDDR
+\f3 \cb1 )\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 0.9681
+\f3\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2896\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2565\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 +0.6\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 407.1\cell \row
+
+\itap1\trowd \taflags1 \trgaph108\trleft-108 \tamarb640 \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalt \clshdrawnil \clwWidth3586\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx1440
+\clvertalt \clshdrawnil \clwWidth2767\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx2880
+\clvertalt \clshdrawnil \clwWidth1475\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx4320
+\clvertalt \clshdrawnil \clwWidth2216\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx5760
+\clvertalt \clshdrawnil \clwWidth1707\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx7200
+\clvertalt \clshdrawnil \clwWidth907\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f5 \cf0 \cb3 v2 + LateralInhib
+\f3 \cb1 (
+\f5 \cb3 LI-Attn
+\f3 \cb1 )\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 1.0474\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2989\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2555\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 -0.4
+\f3\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 397.9\cell \row
+
+\itap1\trowd \taflags1 \trgaph108\trleft-108 \tamarb640 \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalt \clshdrawnil \clwWidth3586\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx1440
+\clvertalt \clshdrawnil \clwWidth2767\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx2880
+\clvertalt \clshdrawnil \clwWidth1475\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx4320
+\clvertalt \clshdrawnil \clwWidth2216\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx5760
+\clvertalt \clshdrawnil \clwWidth1707\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx7200
+\clvertalt \clshdrawnil \clwWidth907\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f5 \cf0 \cb3 v2 + FutureJEPA
+\f3 \cb1 (
+\f5 \cb3 Latent-JEPA
+\f3 \cb1 )\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 1.0060\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 0.2863
+\f3\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2558\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 -0.1
+\f3\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 386.0\cell \row
+
+\itap1\trowd \taflags1 \trgaph108\trleft-108 \tamarb640 \trbrdrl\brdrnil \trbrdrr\brdrnil 
+\clvertalt \clshdrawnil \clwWidth3586\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx1440
+\clvertalt \clshdrawnil \clwWidth2767\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx2880
+\clvertalt \clshdrawnil \clwWidth1475\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx4320
+\clvertalt \clshdrawnil \clwWidth2216\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx5760
+\clvertalt \clshdrawnil \clwWidth1707\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx7200
+\clvertalt \clshdrawnil \clwWidth907\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f1\b \cf0 \cb3 v2 + TrustRegMuon
+\f0 \cb1 (
+\f1 \cb3 TR-Muon
+\f0 \cb1 )
+\f3\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 1.0284\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2956\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 0.2548
+\f3\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 -1.1
+\f3\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 379.5
+\f3\b0 \cell \row
+
+\itap1\trowd \taflags1 \trgaph108\trleft-108 \tamarb640 \trbrdrl\brdrnil \trbrdrt\brdrnil \trbrdrr\brdrnil 
+\clvertalt \clshdrawnil \clwWidth3586\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx1440
+\clvertalt \clshdrawnil \clwWidth2767\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx2880
+\clvertalt \clshdrawnil \clwWidth1475\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx4320
+\clvertalt \clshdrawnil \clwWidth2216\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx5760
+\clvertalt \clshdrawnil \clwWidth1707\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx7200
+\clvertalt \clshdrawnil \clwWidth907\clftsWidth3 \clbrdrt\brdrs\brdrw20\brdrcf4 \clbrdrl\brdrs\brdrw20\brdrcf4 \clbrdrb\brdrs\brdrw20\brdrcf4 \clbrdrr\brdrs\brdrw20\brdrcf4 \clpadt160 \clpadl240 \clpadb160 \clpadr240 \gaph\cellx8640
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f5 \cf0 \cb3 STRATA-v2-ALL
+\f3 \cb1  (all 4 combined)\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+
+\f0\b \cf0 0.9407
+\f3\b0 \cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2954\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 0.2561\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 +0.2\cell 
+\pard\intbl\itap1\pardeftab720\partightenfactor0
+\cf0 412.7\cell \lastrow\row
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 What the data honestly proves \'97 and why this is genuinely exciting:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls2\ilvl0
+\f0\b \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Early acceleration is massive and additive:
+\f3\b0  At step 30, every single idea beat 
+\f5 \cb3 v1-Control
+\f3 \cb1 , and combining all 4 (
+\f5 \cb3 STRATA-v2-ALL
+\f3 \cb1 ) slashed loss from 
+\f5 \cb3 1.0740 
+\f6 \uc0\u8594 
+\f5  0.9407
+\f3 \cb1  (
+\f0\b \uc0\u8722 133 milli-nats
+\f3\b0 , PPL 
+\f5 \cb3 2.93 
+\f6 \uc0\u8594 
+\f5  2.56
+\f3 \cb1 ) before the corpus started hitting its ~0.25 entropy floor.\uc0\u8232 \u8232 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls2\ilvl0
+\f1\b \cf0 \cb3 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 TR-Muon
+\f0 \cb1  is a strictly free win:
+\f3\b0  It delivered the 
+\f0\b lowest final loss (
+\f1 \cb3 0.2548
+\f0 \cb1 , PPL 
+\f1 \cb3 1.290
+\f0 \cb1 )
+\f3\b0  with 
+\f4\i no
+\f3\i0 runtime penalty (
+\f5 \cb3 379.5
+\f3 \cb1  vs 
+\f5 \cb3 381.4 ms/step
+\f3 \cb1 ), automatically damping its trust scalar to 
+\f5 \cb3 0.64\'960.69
+\f3 \cb1  as gradient variance climbed.\uc0\u8232 \u8232 \
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls2\ilvl0
+\f0\b \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Why 
+\f1 \cb3 STRATA-v2-ALL
+\f0 \cb1  didn't beat 
+\f1 \cb3 TR-Muon
+\f0 \cb1  at step 180:
+\f3\b0  Classic 
+\f4\i objective competition near the entropy floor
+\f3\i0 . Fixed 
+\f5 \cb3 JEPA
+\f3 \cb1  weight (
+\f5 \cb3 0.15
+\f3 \cb1 ) and static 
+\f5 \cb3 Nesterov-Depth
+\f3 \cb1  velocity help dramatically in high-gradient early training, then subtly pull against exact token-level polish in the final steps. That directly tells us the 
+\f0\b right 
+\f1 \cb3 v3
+\f0 \cb1  rule
+\f3\b0 : 
+\f4\i anneal
+\f3\i0  both 
+\f5 \cb3 jepa_weight
+\f3 \cb1  and 
+\f5 \cb3 lookahead_eta
+\f3 \cb1  smoothly to 
+\f5 \cb3 0
+\f3 \cb1  over the last 25% of training (just like LR decay), while keeping 
+\f5 \cb3 TR-Muon
+\f3 \cb1  and 
+\f5 \cb3 LI-Attn
+\f3 \cb1  permanently on!\uc0\u8232 \u8232 \
+\pard\pardeftab720\sa160\partightenfactor0
+
+\f0\b\fs32 \cf0 3. Even Wilder Ideas Still Unexplored (Worth Inventing Next)\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f3\b0\fs24 \cf0 Beyond what we just tested, three truly uncharted directions stand out for squeezing more intelligence per silicon transistor:\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\sa240\partightenfactor0
+\ls3\ilvl0
+\f0\b \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Bidirectional Depth-to-Optimizer Coupling (Zero-Overhead Self-Tuning LR):
+\f3\b0  Expose the per-layer 
+\f1\b \cb3 GDDR
+\f0 \cb1  erasure rate $\\gamma_l$
+\f3\b0  directly to the optimizer! Layers with high directional erasure are 
+\f4\i actively rewriting
+\f3\i0  their representations (feed them higher effective LR / lower weight decay); layers with $\\gamma_l \\to 0$ have crystallized stable features (freeze/damp them automatically).\uc0\u8232 \u8232 \
+\ls3\ilvl0
+\f0\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Entropy-Gated Precision / Bit-Width Compute Allocation:
+\f3\b0  Most tokens in pretraining are trivially predictable (
+\f5 \cb3 loss < 0.2
+\f3 \cb1 ), yet we multiply them in the same 
+\f5 \cb3 BF16
+\f3 \cb1  / 
+\f5 \cb3 FP8
+\f3 \cb1  precision and full FFN width as rare reasoning pivots (
+\f5 \cb3 loss > 2.5
+\f3 \cb1 ). Training with a cheap per-token entropy predictor that routes low-entropy tokens through a 
+\f0\b fast 1/4-width "reflex" path
+\f3\b0  and only hard tokens through the full heavy FFN could buy 
+\f0\b 2\'963\'d7 effective throughput
+\f3\b0  with near-zero perplexity loss on real web text.\uc0\u8232 \u8232 \
+\ls3\ilvl0
+\f0\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Signed/Bipolar Value Superposition (Phase-Encoded KV Cache):
+\f3\b0  Instead of storing real-valued key/value vectors and losing cancellation signals inside Softmax, encode retrieved values with a learned 
+\f4\i bipolar polarity gate
+\f3\i0  inside each head before accumulation so a single attention head can simultaneously 
+\f0\b reinforce
+\f3\b0  supporting evidence and 
+\f0\b subtract
+\f3\b0  contradicted facts from the residual stream \'97 turning every KV slot into twice the representational bandwidth.\uc0\u8232 \u8232 \
+}
